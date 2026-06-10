@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html class="light" lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Memorial Digital - Preservando Memórias</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Hanken+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed": "#001b3d",
+                    "primary-container": "#1b365d",
+                    "surface-variant": "#e3e3de",
+                    "outline": "#74777f",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#211b00",
+                    "inverse-surface": "#30312e",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#4a3f00",
+                    "secondary": "#505f76",
+                    "tertiary": "#6c5e06",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#bdac52",
+                    "outline-variant": "#c4c6cf",
+                    "primary": "#002046",
+                    "surface-container-highest": "#e3e3de",
+                    "surface-container-high": "#e9e8e3",
+                    "error": "#ba1a1a",
+                    "surface-container": "#efeee9",
+                    "on-secondary-container": "#54647a",
+                    "surface": "#faf9f4",
+                    "on-background": "#1b1c19",
+                    "tertiary-fixed": "#f7e382",
+                    "error-container": "#ffdad6",
+                    "secondary-container": "#d0e1fb",
+                    "surface-bright": "#faf9f4",
+                    "inverse-on-surface": "#f2f1ec",
+                    "tertiary-fixed-dim": "#dac769",
+                    "inverse-primary": "#aec7f7",
+                    "background": "#faf9f4",
+                    "surface-container-low": "#f5f4ef",
+                    "on-surface-variant": "#44474e",
+                    "primary-fixed": "#d6e3ff",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#38485d",
+                    "secondary-fixed-dim": "#b7c8e1",
+                    "on-primary-fixed-variant": "#2e476f",
+                    "on-primary-container": "#87a0cd",
+                    "surface-tint": "#465f88",
+                    "on-surface": "#1b1c19",
+                    "primary-fixed-dim": "#aec7f7",
+                    "on-tertiary": "#ffffff",
+                    "surface-dim": "#dbdad5",
+                    "secondary-fixed": "#d3e4fe",
+                    "on-tertiary-fixed-variant": "#524700",
+                    "on-secondary-fixed": "#0b1c30",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "container-padding": "24px",
+                    "row-gap": "12px",
+                    "gutter": "16px",
+                    "unit": "8px",
+                    "section-margin": "48px"
+            },
+            "fontFamily": {
+                    "label-md": ["Hanken Grotesk"],
+                    "body-md": ["Manrope"],
+                    "headline-xl": ["Manrope"],
+                    "body-lg": ["Manrope"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "headline-md": ["Manrope"],
+                    "headline-lg": ["Manrope"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-xl": ["40px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #faf9f4;
+            min-height: 100dvh;
+        }
+        .search-container {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .search-container:focus-within {
+            box-shadow: 0 4px 20px rgba(27, 54, 93, 0.08);
+            transform: translateY(-2px);
+        }
+        .ivory-gradient {
+            background: radial-gradient(circle at top, #ffffff 0%, #faf9f4 100%);
+        }
+        .candle-flicker {
+            animation: flicker 2s infinite alternate;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 0.8; filter: blur(2px); }
+            50% { transform: scale(1.1) translateY(-2px); opacity: 1; filter: blur(1px); }
+            100% { transform: scale(0.95); opacity: 0.9; filter: blur(2px); }
+        }
+        .form-input-focus:focus {
+            border-bottom-width: 2px;
+            border-bottom-color: #002046;
+            outline: none;
+            box-shadow: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body-md text-on-surface overflow-x-hidden antialiased">
+    <div id="root"></div>
+
+    <!-- React and Libraries -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/history@5/umd/history.development.js"></script>
+    <script src="https://unpkg.com/react-router@6.3.0/umd/react-router.development.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.3.0/umd/react-router-dom.development.js"></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { createRoot } = ReactDOM;
+        const { MemoryRouter, Routes, Route, Link, useNavigate } = ReactRouterDOM;
+
+        // --- Shared Components ---
+
+        const PublicHeader = () => (
+            <header class="w-full top-0 sticky bg-background/95 backdrop-blur-md border-b border-outline-variant/30 z-50 flex justify-between items-center px-container-padding h-16 shadow-sm">
+                <Link to="/" class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary text-[28px]">account_balance</span>
+                    <h1 class="text-headline-md font-bold text-primary tracking-tight">Memorial Digital</h1>
+                </Link>
+                <div class="flex items-center gap-gutter">
+                    <button class="hidden md:flex items-center gap-2 px-4 py-2 rounded-full text-primary hover:bg-surface-container-low transition-colors">
+                        <span class="material-symbols-outlined">help_outline</span>
+                        <span class="font-label-md text-label-md">Assistência</span>
+                    </button>
+                    <Link to="/admin" class="h-10 w-10 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden border border-outline-variant/30 text-secondary">
+                        <span class="material-symbols-outlined text-[32px]">account_circle</span>
+                    </Link>
+                </div>
+            </header>
+        );
+
+        const Footer = ({ admin = false }) => (
+            <footer class="w-full bg-surface-container-low border-t border-secondary/10 flex flex-col items-center justify-center py-12 px-container-padding gap-gutter">
+                <div class="flex flex-wrap justify-center gap-x-gutter gap-y-2 mb-4">
+                    <a class="text-label-sm font-label-sm text-secondary hover:text-primary transition-colors" href="#">Política de Privacidade</a>
+                    <a class="text-label-sm font-label-sm text-secondary hover:text-primary transition-colors" href="#">Termos de Serviço</a>
+                    <a class="text-label-sm font-label-sm text-secondary hover:text-primary transition-colors" href="#">Acessibilidade</a>
+                    <a class="text-label-sm font-label-sm text-secondary hover:text-primary transition-colors" href="#">Suporte</a>
+                </div>
+                <div class="text-label-md font-bold uppercase tracking-widest text-primary mb-2">
+                    {admin ? "Gestão Memorial Digital" : "Gestão Memorial Digital"}
+                </div>
+                <p class="text-body-md font-body-md text-secondary/70 text-center">© 2024 Memorial Park Stewardship. Todos os direitos reservados.</p>
+            </footer>
+        );
+
+        // --- Screens ---
+
+        // Screen 1: Search Visitors (Home)
+        const SearchPage = () => {
+            const navigate = useNavigate();
+            const [query, setQuery] = useState("");
+            
+            const results = [
+                {
+                    id: 1,
+                    name: "Evelyn Margaret Thompson",
+                    dates: "Nascimento: 12 Mai, 1924 • Falecimento: 04 Out, 2012",
+                    location: "Jardim dos Sussurros, Jazigo B-42",
+                    type: "Propriedade Familiar"
+                },
+                {
+                    id: 2,
+                    name: "Theodore James Sterling",
+                    dates: "Nascimento: 21 Ago, 1941 • Falecimento: 15 Jan, 2023",
+                    location: "Círculo dos Veteranos, Seção A",
+                    type: "Mural Memorial"
+                }
+            ];
+
+            const filtered = results.filter(r => r.name.toLowerCase().includes(query.toLowerCase()));
+
+            return (
+                <div className="min-h-screen flex flex-col">
+                    <PublicHeader />
+                    <main class="flex-grow max-w-[1024px] mx-auto px-container-padding py-section-margin">
+                        <section class="flex flex-col items-center text-center mb-section-margin space-y-6">
+                            <div class="space-y-3">
+                                <h2 class="font-headline-xl text-headline-xl text-primary leading-tight">Localize um Ente Querido</h2>
+                                <p class="font-body-lg text-body-lg text-secondary max-w-2xl mx-auto px-4">
+                                    Pesquise nossos registros históricos e o diretório do jardim para encontrar memoriais e detalhes de legado.
+                                </p>
+                            </div>
+                            <div class="w-full max-w-2xl mt-gutter px-2">
+                                <div class="search-container relative flex items-center bg-surface-container-lowest border border-outline-variant/50 rounded-xl p-2 shadow-sm group">
+                                    <span class="material-symbols-outlined text-outline ml-4">person_search</span>
+                                    <input 
+                                        class="flex-grow bg-transparent border-none focus:ring-0 px-4 py-3 font-body-md text-on-surface placeholder:text-outline" 
+                                        placeholder="Buscar por nome ou família" 
+                                        type="text"
+                                        value={query}
+                                        onChange={(e) => setQuery(e.target.value)}
+                                    />
+                                    <button class="bg-primary text-on-primary px-6 py-3 rounded-lg font-label-md text-label-md hover:bg-primary-container transition-all active:scale-95 shadow-md">
+                                        Buscar
+                                    </button>
+                                </div>
+                                <div class="flex flex-wrap justify-center gap-2 mt-gutter">
+                                    <span class="text-label-sm font-label-sm text-secondary self-center mr-2">Frequentes:</span>
+                                    {["Distrito Histórico", "Jardim da Paz", "Colina do Pôr do Sol"].map(tag => (
+                                        <button key={tag} className="px-4 py-1.5 rounded-full border border-outline-variant/30 text-label-sm font-label-sm text-on-surface-variant hover:bg-surface-container-high transition-colors">{tag}</button>
+                                    ))}
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-section-margin">
+                            <div class="md:col-span-1 bg-primary text-on-primary p-gutter rounded-xl flex flex-col justify-between min-h-[240px] shadow-lg relative overflow-hidden group">
+                                <div class="absolute -right-4 -top-4 opacity-10 group-hover:rotate-12 transition-transform duration-500 pointer-events-none">
+                                    <span class="material-symbols-outlined text-[120px]">qr_code_scanner</span>
+                                </div>
+                                <div class="z-10">
+                                    <h3 class="font-headline-md text-headline-md mb-2">Escanear QR Code</h3>
+                                    <p class="font-body-md text-primary-fixed-dim leading-snug">Localize instantaneamente um jazigo usando o scanner do quiosque central.</p>
+                                </div>
+                                <button class="z-10 w-full mt-4 bg-on-primary text-primary font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-primary-fixed transition-colors">
+                                    <span class="material-symbols-outlined">photo_camera</span>
+                                    Escanear no Totem
+                                </button>
+                            </div>
+                            <div class="md:col-span-2 rounded-xl overflow-hidden relative min-h-[240px] shadow-sm">
+                                <img alt="Memorial Vista" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9Nz9Ft1BW6v7y0-B5wWpwMvjEJh3zdSkNEWA2NgzdTBfQa6_TSobk3PCFa9EHefnpUcIrRxHMhWS9ApsBOQcOzNbzcJkTyl96aWzI87K64ITeDsiDR_1HPdxTuFJnEQRvWm2Q42tbXL8gfWvy8TggI9OLGNkaMYJagTBlONzInn4mGYzshrJLA6DUvyd19fs7imKo7cP1mFfVIgIwlztw9uPFZAXsI-X9631BL3mBZ8pUvnaGR40MRQrTn_1s1l24WNqgKkmvrg" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
+                                <div class="absolute bottom-gutter left-gutter right-gutter">
+                                    <span class="bg-tertiary-container text-on-tertiary-fixed font-label-sm text-label-sm px-2 py-1 rounded mb-2 inline-block">Perspectiva Diária</span>
+                                    <h3 class="text-on-primary font-headline-md text-headline-md">Legado do Memorial</h3>
+                                    <p class="text-on-primary/80 font-body-md">Honrando as histórias que construíram nossa comunidade desde 1894.</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="space-y-gutter">
+                            <div class="flex items-center justify-between border-b border-outline-variant/30 pb-4">
+                                <h3 class="font-headline-md text-headline-md text-primary">Resultados Recentes</h3>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-label-sm font-label-sm text-secondary">Ordenar por:</span>
+                                    <select class="bg-transparent border-none font-label-md text-label-md text-primary focus:ring-0 cursor-pointer">
+                                        <option>Relevância</option>
+                                        <option>Data de Falecimento</option>
+                                        <option>Nome (A-Z)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 gap-4">
+                                {filtered.map(person => (
+                                    <div key={person.id} onClick={() => navigate('/profile')} className="bg-surface-container-lowest border border-outline-variant/20 p-container-padding rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-gutter hover:border-primary/30 hover:shadow-md transition-all group cursor-pointer">
+                                        <div class="flex items-start gap-gutter">
+                                            <div class="h-16 w-16 flex-shrink-0 rounded-lg bg-surface-container-high flex items-center justify-center text-primary-container"><span class="material-symbols-outlined text-[32px]">person</span></div>
+                                            <div>
+                                                <h4 class="font-headline-md text-headline-md text-primary group-hover:text-primary-container leading-tight">{person.name}</h4>
+                                                <p class="font-body-md text-secondary mt-1">{person.dates}</p>
+                                                <div class="flex flex-wrap gap-2 mt-3">
+                                                    <span class="bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded-lg text-label-sm font-label-sm flex items-center gap-1">
+                                                        <span class="material-symbols-outlined text-[14px]">location_on</span>
+                                                        {person.location}
+                                                    </span>
+                                                    <span class="bg-secondary-container/40 text-on-secondary-container px-3 py-1 rounded-lg text-label-sm font-label-sm">{person.type}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-3 mt-4 md:mt-0">
+                                            <button class="flex-1 md:flex-none px-6 py-2.5 rounded-lg border border-primary text-primary font-label-md text-label-md hover:bg-primary-fixed-dim transition-colors flex items-center justify-center gap-2" onClick={(e) => { e.stopPropagation(); navigate('/profile'); }}>
+                                                <span class="material-symbols-outlined">map</span> Ver no Mapa
+                                            </button>
+                                            <button class="p-2.5 rounded-lg border border-outline-variant/30 text-secondary hover:text-primary hover:border-primary transition-colors" onClick={(e) => e.stopPropagation()}>
+                                                <span class="material-symbols-outlined">share</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                            <div class="flex justify-center mt-section-margin pb-10">
+                                <button class="text-primary font-label-md text-label-md flex items-center gap-2 px-8 py-3 rounded-xl hover:bg-surface-container-low transition-colors border border-outline-variant/30">
+                                    Carregar mais registros
+                                    <span class="material-symbols-outlined">expand_more</span>
+                                </button>
+                            </div>
+                        </section>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        // Screen 2: Admin Dashboard
+        const AdminDashboard = () => {
+            const navigate = useNavigate();
+            return (
+                <div className="min-h-screen flex">
+                    <aside className="hidden md:flex flex-col h-screen p-gutter gap-row-gap bg-surface-container-lowest border-r border-secondary/20 w-72 left-0 fixed z-50">
+                        <div className="flex flex-col gap-4 px-4 py-6">
+                            <Link to="/" class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-primary text-3xl">account_balance</span>
+                                <h1 class="text-headline-md font-bold text-primary">Portal Admin</h1>
+                            </Link>
+                            <div class="flex items-center gap-3 mt-4 mb-8">
+                                <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center overflow-hidden">
+                                    <img alt="Admin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADVZG8Cc9EXUFofLtf20ihZxiZ4fdywoOsMXttxCOJv7AHOlHNnEY8Ejc9jMrW6TRIZwvxmyFDBVCwlO9tBy1_8u5wHf9U0TdsFLnKtWEj1pwYMVe4e9rz3xfxa7X9btHIvgMs7MLi84EAKKQW9bFQwySjmWP-A_LqiRSa_OCLC38qkClc_u1MZFI-U7JpbhHiIgRNo-xyo08Ov10spSViFthuAh9bUIlZKyYqAvglX-rURLbgS1LeIgq5Goz2q1s6giVj2k_nLg" />
+                                </div>
+                                <div>
+                                    <p class="text-label-md font-bold">Administrador</p>
+                                    <p class="text-label-sm text-secondary">Modo Gestão</p>
+                                </div>
+                            </div>
+                        </div>
+                        <nav class="flex flex-col gap-1">
+                            <a class="flex items-center gap-4 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-full" href="#">
+                                <span class="material-symbols-outlined">dashboard</span>
+                                <span class="font-label-md">Painel</span>
+                            </a>
+                            <a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-full" href="#">
+                                <span class="material-symbols-outlined">account_tree</span>
+                                <span class="font-label-md">Registros de Jazigos</span>
+                            </a>
+                            <button onClick={() => navigate('/register')} class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-full w-full text-left">
+                                <span class="material-symbols-outlined">person_search</span>
+                                <span class="font-label-md">Diretório de Falecidos</span>
+                            </button>
+                            <a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-full" href="#">
+                                <span class="material-symbols-outlined">map</span>
+                                <span class="font-label-md">Gestão de Mapas</span>
+                            </a>
+                            <a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-full" href="#">
+                                <span class="material-symbols-outlined">handyman</span>
+                                <span class="font-label-md">Manutenção</span>
+                            </a>
+                        </nav>
+                        <div class="mt-auto px-4 pb-6"><p class="text-label-sm text-outline">Versão 1.0.4</p></div>
+                    </aside>
+
+                    <main className="md:ml-72 flex-grow min-h-screen flex flex-col">
+                        <header class="w-full top-0 sticky z-40 bg-background flex justify-between items-center px-container-padding h-16 border-b border-secondary/20">
+                            <Link to="/" class="text-headline-md font-bold text-primary">Memorial Digital</Link>
+                            <div class="flex items-center gap-gutter">
+                                <button class="material-symbols-outlined text-secondary hover:bg-surface-container-low p-2 rounded-full transition-colors">notifications</button>
+                                <div class="h-8 w-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs cursor-pointer"><span class="material-symbols-outlined text-on-primary-container text-lg">person</span></div>
+                            </div>
+                        </header>
+
+                        <div class="p-container-padding max-w-[1280px] w-full mx-auto space-y-section-margin">
+                            <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter">
+                                <div>
+                                    <h2 class="font-headline-lg text-primary">Visão Geral do Memorial</h2>
+                                    <p class="font-body-md text-secondary">Preservando a dignidade e o legado de cada memória registrada.</p>
+                                </div>
+                                <div class="flex flex-wrap gap-3">
+                                    <button class="flex items-center gap-2 px-gutter py-2 rounded-lg border border-primary text-primary font-label-md hover:bg-primary/5 transition-colors">
+                                        <span class="material-symbols-outlined">qr_code</span> Gerar QR Code
+                                    </button>
+                                    <button onClick={() => navigate('/register')} class="flex items-center gap-2 px-gutter py-2 rounded-lg bg-primary text-white font-label-md hover:opacity-90 transition-opacity shadow-sm">
+                                        <span class="material-symbols-outlined">person_add</span> Registrar Falecido
+                                    </button>
+                                </div>
+                            </section>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                                <StatCard icon="grass" label="Total de Jazigos" value="12.482" sub="84% de ocupação" color="primary" />
+                                <StatCard icon="groups" label="Famílias Registradas" value="3.120" sub="+12 novos este mês" color="secondary" />
+                                <StatCard icon="build" label="Alertas de Manutenção" value="18" sub="Agendados para 48h" color="tertiary" />
+                                <div class="bg-primary relative overflow-hidden p-6 rounded-xl border border-primary/10">
+                                    <img alt="Fundo" class="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-overlay" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5qoGkvff_rJW9wC0CO9nVyW_q5KKVoulQm_X2YTkhBhsApG9cC8ZZK_X0ZG6QmgwI6kivghnFJBxgMZkRme5cCF8zbPCtSVybovBazhMIlneiOGUfP0JihILnYHZxUqJ4NWAxwpSqmwA6A6fl4P7EXZlWbOi2iJ_m-xcOBo1pE__crmGyQtfinUTJsEhST3APvwgnXsKKJO0ntlbC2PfAbBLcVob4YhsIQCT9K8TM6ynB48CjeKll9YsJ4-2iV4SN3iaRgr-ZJQ" />
+                                    <div class="relative z-10 h-full flex flex-col justify-between">
+                                        <h4 class="text-white font-headline-md">Integridade do Memorial</h4>
+                                        <div class="flex items-center gap-2">
+                                            <div class="h-1 flex-1 bg-white/20 rounded-full">
+                                                <div class="h-1 bg-white w-[92%] rounded-full"></div>
+                                            </div>
+                                            <span class="text-label-sm text-white">92%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+                                <div class="lg:col-span-2 bg-surface-container-lowest rounded-xl border border-secondary/10 p-container-padding overflow-x-auto">
+                                    <h3 class="font-headline-md text-primary mb-gutter">Registros Recentes</h3>
+                                    <table class="w-full text-left border-collapse min-w-[600px]">
+                                        <thead>
+                                            <tr class="border-b border-secondary/10">
+                                                <th class="py-4 font-label-md text-secondary">Nome do Falecido</th>
+                                                <th class="py-4 font-label-md text-secondary">Data de Registro</th>
+                                                <th class="py-4 font-label-md text-secondary">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-secondary/10">
+                                            {["Eleanor St. James", "Julian Thorne", "Marcus Avery", "Sarah Miller-Vance"].map((name, i) => (
+                                                <tr key={i} className="hover:bg-surface-container-low transition-colors cursor-pointer" onClick={() => navigate('/profile')}>
+                                                    <td class="py-4 font-body-md">{name}</td>
+                                                    <td class="py-4 font-body-md">24 Out, 2023</td>
+                                                    <td class="py-4">
+                                                        <span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold uppercase tracking-wider">Concluído</span>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="bg-surface-container-lowest rounded-xl border border-secondary/10 p-container-padding flex flex-col">
+                                    <h3 class="font-headline-md text-primary mb-gutter">Setores</h3>
+                                    <div class="flex-1 bg-surface rounded-lg relative overflow-hidden border border-secondary/5 min-h-[200px]">
+                                        <img alt="Map" className="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfEZSd_TNBl00PZ7Xx5RvIqiN5HpnXzCYw4PXVOsp8XQ9_deatBip7h2mPUXNm0QlIRVAJqLrKPjpaQCp8iKGTc2UztuIwKUBL-6X2RcqOSqQlOMnhBmiDpwX_XVotXIwe5yVj9fJFPy2JH_JGNCMZF1i_LmoyWS8w5ZZRtu8oAeKs_6Cj33Yx2mSPCAnoVTnK4OCmWosENaO4hZsS0tiv1i44ti6Uph08D11pG6QtV3PAN-yrvaf6tQGS0vGfHNmnKiQaphm5KA" />
+                                    </div>
+                                    <div className="mt-4 space-y-3">
+                                        <Progress label="Setor A (Premium)" value="98%" />
+                                        <Progress label="Setor B (Legado)" value="74%" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <Footer admin />
+                    </main>
+                </div>
+            );
+        };
+
+        const StatCard = ({ icon, label, value, sub, color }) => (
+            <div className="bg-surface-container-lowest p-6 rounded-xl border border-secondary/10 tonal-layering flex flex-col justify-between">
+                <div class="flex justify-between items-start mb-4">
+                    <div class={`p-2 bg-secondary-container/20 rounded-lg`}>
+                        <span class="material-symbols-outlined text-primary">{icon}</span>
+                    </div>
+                    <span class="text-label-sm text-secondary bg-surface-container px-2 py-1 rounded">Mês</span>
+                </div>
+                <div>
+                    <p class="text-label-md text-secondary">{label}</p>
+                    <h3 class="text-headline-lg font-bold text-primary">{value}</h3>
+                </div>
+                <div class="mt-4 text-label-sm text-secondary/60">{sub}</div>
+            </div>
+        );
+
+        const Progress = ({ label, value }) => (
+            <div>
+                <div class="flex items-center justify-between text-label-md mb-1">
+                    <span class="text-secondary">{label}</span>
+                    <span class="text-primary font-bold">{value} Ocupado</span>
+                </div>
+                <div class="h-2 bg-surface-container-high rounded-full overflow-hidden">
+                    <div class="h-full bg-primary" style={{ width: value }}></div>
+                </div>
+            </div>
+        );
+
+        // Screen 3: Memorial Profile
+        const MemorialProfile = () => {
+            const [lit, setLit] = useState(false);
+            const navigate = useNavigate();
+
+            return (
+                <div className="min-h-screen flex flex-col bg-background text-on-surface ivory-gradient">
+                    <header class="bg-background w-full top-0 sticky border-b border-secondary/20 z-50">
+                        <div class="flex justify-between items-center w-full px-container-padding h-16">
+                            <div class="flex items-center gap-gutter">
+                                <button onClick={() => navigate(-1)} class="hover:bg-surface-container-low transition-colors p-2 rounded-full mr-2">
+                                    <span class="material-symbols-outlined text-primary">arrow_back</span>
+                                </button>
+                                <Link to="/" class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-primary">account_balance</span>
+                                    <span class="text-headline-md font-bold text-primary">Memorial Digital</span>
+                                </Link>
+                            </div>
+                        </div>
+                    </header>
+                    <main class="max-w-[1024px] mx-auto px-container-padding py-section-margin">
+                        <section class="flex flex-col items-center mb-section-margin">
+                            <div class="relative mb-gutter">
+                                <div class="w-48 h-48 md:w-64 md:h-64 rounded-full border-4 border-surface-container-lowest shadow-sm overflow-hidden bg-surface-container-high flex flex-col items-center justify-center cursor-pointer hover:bg-surface-container-highest transition-colors group">
+                                    <span class="material-symbols-outlined text-secondary-container text-[64px] md:text-[80px]">person</span>
+                                    <span class="text-label-sm text-secondary mt-2 opacity-60">Adicionar Foto</span>
+                                </div>
+                                <div class="absolute bottom-2 right-2 bg-white p-2 rounded-lg shadow-sm border border-outline-variant/20">
+                                    <span class="material-symbols-outlined text-primary text-[32px]">qr_code_2</span>
+                                </div>
+                            </div>
+                            <h1 class="text-headline-xl font-bold text-primary text-center mb-1">Elias Teixeira de Vasconcelos</h1>
+                            <p class="text-headline-sm text-secondary text-center tracking-widest opacity-80">1940 — 2022</p>
+                        </section>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-section-margin">
+                            <div class="md:col-span-8 space-y-gutter">
+                                <div class="bg-surface-container-lowest p-gutter rounded-lg border border-secondary/10 shadow-sm">
+                                    <h2 class="text-headline-md font-bold text-primary mb-gutter border-b border-outline-variant/20 pb-2">Biografia</h2>
+                                    <div class="space-y-4 text-body-lg text-on-surface-variant leading-relaxed">
+                                        <p>Elias Teixeira de Vasconcelos foi um homem de força serena e profunda curiosidade intelectual. Nascido na cidade costeira de Porto Velho, dedicou sua vida profissional como mestre relojoeiro, cuidando meticulosamente das engrenagens e molas que definem nossa passagem pelo tempo.</p>
+                                        <p>Esposo dedicado de Clara por cinquenta e quatro anos e pai de três filhos, Elias encontrava sua maior alegria nos ritmos simples da natureza. Seu legado é de continuidade, um lembrete de que, embora os ponteiros do relógio possam parar, a ressonância de uma vida bem vivida continua a vibrar através das gerações.</p>
+                                    </div>
+                                </div>
+                                <div class="bg-surface-container-low p-gutter rounded-lg border border-secondary/10 flex flex-col items-center text-center">
+                                    <h3 class="text-headline-sm text-primary mb-4">Homenagem Pública</h3>
+                                    <div class="mb-4 relative h-32 w-32 flex items-center justify-center cursor-pointer group" onClick={() => setLit(!lit)}>
+                                        {!lit ? (
+                                            <div class="flex flex-col items-center">
+                                                <span class="material-symbols-outlined text-secondary opacity-30 text-[64px]">mode_fan</span>
+                                                <p class="text-label-sm text-secondary mt-2">Acenda uma vela em memória</p>
+                                            </div>
+                                        ) : (
+                                            <div class="flex flex-col items-center">
+                                                <div class="relative">
+                                                    <div class="w-2 h-12 bg-primary-container/20 rounded-b-sm mb-1"></div>
+                                                    <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+                                                        <div class="w-4 h-6 bg-tertiary-fixed rounded-full candle-flicker shadow-[0_0_15px_rgba(218,199,105,0.8)]"></div>
+                                                    </div>
+                                                </div>
+                                                <p class="text-label-sm text-primary font-bold mt-6">Uma luz brilha por Elias</p>
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                            <aside class="md:col-span-4 space-y-gutter">
+                                <div class="bg-surface-container-lowest p-gutter rounded-lg border border-secondary/10 shadow-sm">
+                                    <div class="flex items-center gap-2 text-primary mb-gutter">
+                                        <span class="material-symbols-outlined">location_on</span>
+                                        <h3 class="text-headline-sm">Local de Descanso</h3>
+                                    </div>
+                                    <div className="space-y-3 mb-4">
+                                        <InfoRow label="Bloco" value="Bosque Norte" />
+                                        <InfoRow label="Seção" value="Alameda das Oliveiras (B-12)" />
+                                        <InfoRow label="Código" value="#774-VASC-9" />
+                                    </div>
+                                    <div class="aspect-square w-full bg-surface-container rounded-sm overflow-hidden relative group">
+                                        <img alt="Map" className="w-full h-full object-cover opacity-60 group-hover:opacity-80 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNGIcoInHrJiShr-nYpG3i3IKHKGUrhqnZZCEdAxxernMDAkwy1d-PZaDFOfNf_sm8VAEmPydFGP3rJBLDVvMY2mwNEDilYxCqzMnkpr9pAA1BghQhl6Lgffg1xdWh51Z0_yPnPwPYj57UcXtmOXcGA7m93C9v8AFBBR1mAZSNtWRJCMpDuEtPpVYZSbxWprXv7vpPCpVNs3Evt_3MmtFVZoA3yFNRFcce2IklY8VrLkZr3Nzv60LaqDUEXVdk62GqkEv2C1PhAA" />
+                                        <div class="absolute inset-0 flex items-center justify-center">
+                                            <div class="p-2 bg-primary text-on-primary rounded-full shadow-lg">
+                                                <span class="material-symbols-outlined">my_location</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button className="w-full mt-4 py-3 border border-primary text-primary font-bold rounded-lg hover:bg-primary/5 transition-colors flex items-center justify-center gap-2">
+                                        <span class="material-symbols-outlined text-[18px]">near_me</span> Como Chegar
+                                    </button>
+                                </div>
+                                <div class="p-gutter border border-dashed border-outline-variant rounded-lg">
+                                    <div class="flex gap-2 items-start">
+                                        <span class="material-symbols-outlined text-secondary text-[20px]">verified</span>
+                                        <p class="text-label-sm text-secondary leading-tight">Registro gerenciado pelo Guardião Eterno.</p>
+                                    </div>
+                                </div>
+                            </aside>
+                        </div>
+                    </main>
+                    <Footer />
+                </div>
+            );
+        };
+
+        const InfoRow = ({ label, value }) => (
+            <div class="flex justify-between items-center border-b border-outline-variant/10 pb-2">
+                <span class="text-label-md text-secondary">{label}</span>
+                <span class="text-body-md font-semibold text-primary">{value}</span>
+            </div>
+        );
+
+        // Screen 4: Register Deceased
+        const RegisterDeceased = () => {
+            const navigate = useNavigate();
+            return (
+                <div className="min-h-screen flex bg-background">
+                    <aside className="hidden md:flex flex-col h-screen p-gutter gap-row-gap bg-surface-container-lowest border-r border-outline-variant/30 w-72 left-0 fixed">
+                        <div className="px-gutter py-4">
+                            <h2 className="text-headline-sm font-semibold text-primary">Portal Administrativo</h2>
+                            <p className="text-label-md text-secondary">Modo de Gestão</p>
+                        </div>
+                        <nav className="flex flex-col gap-1">
+                            <button onClick={() => navigate('/admin')} className="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg w-full text-left">
+                                <span className="material-symbols-outlined">dashboard</span>
+                                <span className="text-label-md">Painel</span>
+                            </button>
+                            <a className="flex items-center gap-4 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-bold" href="#">
+                                <span className="material-symbols-outlined">person_search</span>
+                                <span className="text-label-md">Diretório de Falecidos</span>
+                            </a>
+                            <a className="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg" href="#">
+                                <span className="material-symbols-outlined">map</span>
+                                <span className="text-label-md">Gestão de Mapas</span>
+                            </a>
+                        </nav>
+                    </aside>
+
+                    <main className="flex-1 md:ml-72 p-container-padding max-w-5xl mx-auto w-full">
+                        <header class="mb-section-margin">
+                            <nav class="flex items-center gap-2 text-secondary mb-4">
+                                <button onClick={() => navigate(-1)} className="material-symbols-outlined hover:text-primary transition-colors">arrow_back</button>
+                                <span className="text-label-md">Diretório</span>
+                                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+                                <span class="text-label-md text-primary font-semibold">Novo Registro</span>
+                            </nav>
+                            <h1 class="text-headline-xl font-bold text-primary">Registro de Falecimento</h1>
+                        </header>
+
+                        <form className="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+                            <div class="md:col-span-8 bg-surface-container-lowest border border-outline-variant/30 p-8 rounded-xl space-y-6">
+                                <div>
+                                    <label class="text-label-sm uppercase tracking-wider text-primary block mb-2">Nome Completo</label>
+                                    <input class="w-full bg-surface-container-low border-0 border-b border-outline-variant py-3 px-4 font-body-md form-input-focus rounded-t-lg" placeholder="Insira o nome legal completo" required type="text" />
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                                    <InputBox label="Ano de Nascimento" type="number" placeholder="AAAA" />
+                                    <InputBox label="Ano de Falecimento" type="number" placeholder="AAAA" />
+                                </div>
+                                <div>
+                                    <label class="text-label-sm uppercase tracking-wider text-primary block mb-2">Biografia e Legado</label>
+                                    <textarea class="w-full bg-surface-container-low border-0 border-b border-outline-variant py-3 px-4 font-body-md form-input-focus rounded-t-lg resize-none" placeholder="Destaques da vida..." rows="6"></textarea>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-4 bg-surface-container-lowest border border-outline-variant/30 p-8 rounded-xl flex flex-col">
+                                <label class="text-label-sm uppercase tracking-wider text-primary block mb-4">Retrato Memorial</label>
+                                <div class="flex-1 min-h-[300px] bg-surface-container-low border-2 border-dashed border-outline-variant rounded-xl flex flex-col items-center justify-center gap-4 hover:border-primary/40 transition-colors cursor-pointer group">
+                                    <div class="w-16 h-16 rounded-full bg-surface-container-lowest flex items-center justify-center shadow-sm text-secondary group-hover:scale-110 transition-transform">
+                                        <span class="material-symbols-outlined !text-[32px]">add_a_photo</span>
+                                    </div>
+                                    <p class="text-label-md text-primary">Carregar Retrato</p>
+                                </div>
+                            </div>
+
+                            <div className="md:col-span-12 flex justify-end gap-4 mt-8 pt-8 border-t border-outline-variant/20">
+                                <button onClick={() => navigate('/admin')} type="button" className="text-primary border border-primary px-10 py-3 rounded-lg hover:bg-surface-container-low transition-colors font-label-md">Cancelar</button>
+                                <button onClick={() => navigate('/admin')} type="button" className="bg-primary text-white px-10 py-3 rounded-lg shadow-lg hover:bg-primary-container transition-all font-label-md flex items-center gap-2">
+                                    <span class="material-symbols-outlined">save</span> Salvar Registro
+                                </button>
+                            </div>
+                        </form>
+                    </main>
+                </div>
+            );
+        };
+
+        const InputBox = ({ label, ...props }) => (
+            <div>
+                <label class="text-label-sm uppercase tracking-wider text-primary block mb-2">{label}</label>
+                <input {...props} class="w-full bg-surface-container-low border-0 border-b border-outline-variant py-3 px-4 font-body-md form-input-focus rounded-t-lg" />
+            </div>
+        );
+
+        // --- Main App & Routing ---
+
+        const App = () => {
+            return (
+                <MemoryRouter>
+                    <Routes>
+                        <Route path="/" element={<SearchPage />} />
+                        <Route path="/admin" element={<AdminDashboard />} />
+                        <Route path="/profile" element={<MemorialProfile />} />
+                        <Route path="/register" element={<RegisterDeceased />} />
+                    </Routes>
+                </MemoryRouter>
+            );
+        };
+
+        const root = createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
